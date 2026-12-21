@@ -86,3 +86,29 @@ inline fn erase(t: Tree&, key: const u8[:]) -> i64 {
     if key.len > 255 { return 3; } if t.size == 0 || !remove_node(t, 0, key) { return 1; }
     t.size -= 1; return 0;
 }
+inline fn get(t: Tree&, key: const u8[:], out: i64&) -> bool {
+    if key.len > 255 || t.size == 0 || t.nodes.len == 0 { return false; }
+    var id = 0;
+    loop {
+        if id < 0 || id >= t.nodes.len { return false; }
+        let n = t.nodes[id].item.key.len;
+        if common(t.nodes[id].item.key[..], key) != n { return false; }
+        if n == key.len {
+            if !t.nodes[id].live { return false; }
+            out = t.nodes[id].item.value;
+            return true;
+        }
+        if n < 0 || n >= key.len { return false; }
+        let kb = key[n];
+        id = t.nodes[id].child;
+        while id >= 0 && id < t.nodes.len && (n >= t.nodes[id].item.key.len || t.nodes[id].item.key[n] != kb) { id = t.nodes[id].next; }
+        if id < 0 { return false; }
+    }
+}
+inline fn contains(t: Tree&, key: const u8[:]) -> bool {
+    var v: i64 = 0;
+    return get(t, key, v);
+}
+inline fn len(t: Tree&) -> i64 { return t.size; }
+inline fn is_empty(t: Tree&) -> bool { return t.size == 0; }
+inline fn clear(t: Tree&) { t.size = 0; t.free = -1; t.nodes = []; }

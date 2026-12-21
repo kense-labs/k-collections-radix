@@ -1,6 +1,6 @@
 package {
     name = "collections_radix"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0090 K 压缩基数树 (基础库 / 集合与索引)"

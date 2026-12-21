@@ -3,8 +3,15 @@
 建议导入名为 `collections_radix`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-prefix_range(input, options) -> Result
-radix_diagnostic(error) -> Diagnostic
+put(t, key, value) -> i64
+get(t, key, out) -> bool
+contains(t, key) -> bool
+erase(t, key) -> i64
+prefix_range(t, prefix, out) -> i64
+len(t) -> i64
+is_empty(t) -> bool
+clear(t)
+radix_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
